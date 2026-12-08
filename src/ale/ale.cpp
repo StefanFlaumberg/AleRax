@@ -533,10 +533,11 @@ void run(AleArguments &args) {
   // initializing the optimizer
   auto info = buildRecModelInfo(args);
   auto startingRates = buildStartingRates(args, info);
-  if (args.optimizationClassFile.empty() && !args.randomSpeciesRoot &&
-      args.speciesSearchStrategy == SpeciesSearchStrategy::SKIP) {
+  if (args.speciesConstraintFile.empty() &&
+      args.speciesSearchStrategy == SpeciesSearchStrategy::SKIP &&
+      !args.randomSpeciesRoot) {
     // keep user-provided labels if the tree topology is fixed
-    args.optimizationClassFile = "__allfixed__";
+    args.speciesConstraintFile = "__allfixed__";
   }
   AleOptimizer speciesTreeOptimizer(
       args.speciesTree, args.speciesConstraintFile, families, info,
