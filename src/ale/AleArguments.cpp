@@ -474,31 +474,19 @@ void AleArguments::checkValid() const {
                  << "with --species-tree <SPECIES TREE>" << std::endl;
   }
   // species tree block
-  if (speciesSearchStrategy == SpeciesSearchStrategy::HYBRID) {
-    if (transferConstraint == TransferConstaint::RELDATED) {
-      ok = false;
-      Logger::info << "\nError: species tree search is not compatible "
-                   << "with --transfer-constraint RELDATED" << std::endl;
-    }
-    if (modelParametrization == ModelParametrization::CUSTOM) {
-      ok = false;
-      Logger::info << "\nError: species tree search is not compatible "
-                   << "with --model-parametrization <filename>" << std::endl;
-    }
+  if (speciesSearchStrategy == SpeciesSearchStrategy::HYBRID &&
+      transferConstraint == TransferConstaint::RELDATED) {
+    ok = false;
+    Logger::info << "\nError: species tree search is not compatible "
+                 << "with --transfer-constraint RELDATED" << std::endl;
   }
-  if (speciesSearchStrategy == SpeciesSearchStrategy::REROOT) {
-    if (transferConstraint == TransferConstaint::RELDATED &&
-        !inferSpeciationOrders) {
-      ok = false;
-      Logger::info << "\nError: species tree root inference is not compatible "
-                   << "with --transfer-constraint RELDATED unless "
-                   << "using --infer-speciation-order" << std::endl;
-    }
-    if (modelParametrization == ModelParametrization::CUSTOM) {
-      ok = false;
-      Logger::info << "\nError: species tree root inference is not compatible "
-                   << "with --model-parametrization <filename>" << std::endl;
-    }
+  if (speciesSearchStrategy == SpeciesSearchStrategy::REROOT &&
+      transferConstraint == TransferConstaint::RELDATED &&
+      !inferSpeciationOrders) {
+    ok = false;
+    Logger::info << "\nError: species tree root inference is not compatible "
+                 << "with --transfer-constraint RELDATED unless "
+                 << "using --infer-speciation-order" << std::endl;
   }
   if (speciesConstraintFile.size() &&
       speciesTreeAlgorithm != SpeciesTreeAlgorithm::User) {
